@@ -1,0 +1,4 @@
+base_branch = "main"
+
+# The quality gate does not read this file: it runs the commands under "## Checks" in the
+# AGENTS.md nearest to each file the branch changed (a service's own, or the repository's).

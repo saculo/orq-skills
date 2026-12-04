@@ -1,0 +1,14 @@
+{
+  "name": "orq-skills",
+  "description": "Prompt-driven orchestrator and engineering skills for orqestrai.",
+  "owner": {
+    "name": "saculo"
+  },
+  "plugins": [
+    {
+      "name": "orq",
+      "source": "./",
+      "description": "Prompt-driven orchestrator (/orq) with playbooks, step skills, modeling tools, engineering principles, and subagents."
+    }
+  ]
+}
