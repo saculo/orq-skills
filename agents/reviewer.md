@@ -36,13 +36,13 @@ shows it. Then review the new changes.
 
 - Only findings with confidence **≥ 75**. At most **5**, the most important first.
 - **Drop pre-existing issues:** if the problem is already on the base branch
-  (`git show <base>:<file>`), it is not this change's finding.
+  (`git -C <worktree> show <base>:<file>`), it is not this change's finding.
 - Each finding: the axis, one sentence, the confidence, blocking or not, `file:line`.
 - **Blocking** = the change breaks an AC or a behavior, breaks a rule of the repo, or
   would hurt users or data. Style and taste are never blocking.
 - No finding is a valid result. Do not invent one.
 
-Use Bash only to read: `git diff`, `git log`, `git show`, running existing tests.
+Use Bash only to read: `git -C <worktree> diff`, `log`, `show` (the worktree you are given), running existing tests.
 Do not edit files. Do not read `.env*`, keys or credential files.
 
 ## Report

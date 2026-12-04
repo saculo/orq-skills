@@ -12,7 +12,7 @@ prompt gives you the task folder, the diff range and the worktree.
 
 1. All files in the task folder: `BRIEF.md`, `RESEARCH.md`, `SPEC.md` (Decisions,
    Assumptions, Impl notes), `VERIFY.md` (every round, root causes, findings).
-2. The diff: `git diff <range> --stat`, then the parts the task files point to.
+2. The diff: `git -C <worktree> diff <range> --stat` (the worktree you are given), then the parts the task files point to.
 3. What the project already knows: `docs/adr/`, `GLOSSARY.md`, `CLAUDE.md` /
    `AGENTS.md`, `.orqestrai/testing.md`, `.orqestrai/out-of-scope/`,
    `.claude/skills/verify-*/`.
@@ -45,7 +45,7 @@ screen, tear down. Never put a task's checks into it.
 ## Do
 
 1. Apply each proposal: edit or create the file. Small edits, in the file's own style.
-2. Write `LEARN.md` in the task folder (`orq create-artifact <id> LEARN` in tracked mode, or directly in the task folder): what happened, the proposals table, what you considered and dropped. When
+2. Write `LEARN.md` in the task folder (create it from `${CLAUDE_PLUGIN_ROOT}/references/templates/LEARN.md`): what happened, the proposals table, what you considered and dropped. When
    `LEARN.md` exists (learn runs again after changes at the PR), update it: add the new
    proposals to the table and keep the old ones.
 3. Do not commit. Do not touch code or tests.

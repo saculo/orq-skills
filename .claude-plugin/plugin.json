@@ -1,7 +1,7 @@
 {
   "name": "orq",
   "version": "0.1.0",
-  "description": "Prompt-driven software orchestrator with playbooks (feature, bugfix, investigation), step skills, modeling tools, principles, and subagents. Works standalone or with orq CLI mechanics.",
+  "description": "Three commands, /orq:feature, /orq:bugfix and /orq:investigate, with step skills, modeling tools, principles, and subagents.",
   "author": {
     "name": "saculo"
   },

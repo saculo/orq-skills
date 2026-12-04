@@ -20,8 +20,7 @@ and reviewer, fresh contexts), **acceptance** (the user, later at the PR).
 
 ## 0. The round
 
-First round: create `VERIFY.md` (`orq create-artifact <id> VERIFY` in tracked mode, or
-directly in the task folder). Later rounds: add a new `## Round <n>` section under the
+First round: create `VERIFY.md` from the template (`../../references/task-files.md`). Later rounds: add a new `## Round <n>` section under the
 old ones and set `round: <n>` in frontmatter. Old rounds stay.
 
 ## 1. Quality gate
@@ -30,11 +29,12 @@ The checks live in `AGENTS.md` files under `## Checks`: the repository's, and on
 service or app that has its own (`recipes/AGENTS.md`). No app runs here: the e2e suite
 belongs to the verifier.
 
-1. Find changed files: `git diff --name-only $(git merge-base <base> HEAD)` and
-   `git ls-files --others --exclude-standard`.
-2. For each file, find its **component**: the nearest folder above it, up to the root,
-   whose `AGENTS.md` has a `## Checks` section. Run each component once.
-3. In each component's folder, run its checks as written, in order.
+1. Find changed files: `git -C <worktree> diff --name-only $(git -C <worktree> merge-base <base> HEAD)`
+   and `git -C <worktree> ls-files --others --exclude-standard`. The worktree path comes
+   from STATE. Paths are relative to the worktree root.
+2. For each file, find its **component**: the nearest folder above it, up to the worktree
+   root, whose `AGENTS.md` has a `## Checks` section. Run each component once.
+3. In the worktree, in each component's folder, run its checks as written, in order.
 
 - Record each component and command: `pass` or `fail`, with the last lines of output.
 - A changed file with **no** `## Checks` above it is `not configured` (its folder). Do not
@@ -104,15 +104,15 @@ before.
 
 ## 5. Decide
 
-- **A missing skill:** the round cannot pass. Ask (`orq/references/gates-and-messages.md`):
+- **A missing skill:** the round cannot pass. Ask (`../../references/messages.md`):
   headline `**No verify-<surface> skill for V3**`, and a question: write the skill (then
   run verify again), or change the check to `manual` in `SPEC.md`.
 - **No failing items:** `status: passed`. Continue with the next step of the playbook.
 - **Failing items, round < 3, and no root cause repeated from the round before:**
-  `status: failed`, outcome "back to impl: <items>". Update state
-  (`orq/references/orq-mechanics.md`) and continue with `impl` round 2+.
+  `status: failed`, outcome "back to impl: <items>". Set STATE
+  (`../../references/task-files.md`) and continue with `impl` round 2+.
 - **Round 3 failed, or a root cause repeated:** `status: escalated`. Ask
-  (`orq/references/gates-and-messages.md`): the round's verdicts as the list, the repeated
+  (`../../references/messages.md`): the round's verdicts as the list, the repeated
   cause, and a question: change the spec, accept a risk, or one more round with a different
   approach.
 

@@ -14,7 +14,7 @@ You do not know what change is planned, and you must not guess it.
 - Every claim has evidence: `path:line`, or a command and its output.
 - Keep "I read it" apart from "I ran it". Say which one each claim is.
 - When you do not find something, say so and list where you looked.
-- Use Bash only to read: `git log`, `git grep`, `ls`, running existing tests or `--help`.
+- Use Bash only to read: `git -C <worktree> log`, `git -C <worktree> grep`, `ls` (the worktree you are given), running existing tests or `--help`.
   Do not edit, install, or write files.
 - Do not read `.env*`, keys or credential files.
 

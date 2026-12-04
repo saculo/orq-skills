@@ -1,37 +1,35 @@
 # orq-skills
 
-A prompt-driven orchestrator and skill set for software engineering. Instead of one fixed
-workflow, `/orq` reads your prompt, picks a playbook, and runs its steps with human gates
-and fresh-context subagents.
+Three commands for software engineering work. Each one runs a track of steps with human
+gates and fresh-context subagents.
 
 Built on the conventions of [pstack](https://github.com/cursor/plugins/tree/main/pstack)
-(one router skill with `playbooks/` and `disable-model-invocation: true` on sub-skills)
-and [humanlayer/skills](https://github.com/humanlayer/skills) (top-level `skills/<name>/SKILL.md`
-with on-demand `references/`), using the workflows, modeling tools, principles, and agents
-of [orqestrai](https://github.com/saculo/orqestrai).
+(`disable-model-invocation: true` on skills) and
+[humanlayer/skills](https://github.com/humanlayer/skills) (top-level
+`skills/<name>/SKILL.md` with on-demand docs), using the workflows, modeling tools,
+principles, and agents of [orqestrai](https://github.com/saculo/orqestrai).
 
-## Playbooks
+## Commands
 
-Invoke `/orq <what you want>` (or `/orq <task-id>` in a tracked session). The router picks
-the playbook that fits your prompt:
+Type the command with a request or a task id. Skills never trigger by themselves.
 
-| Playbook | When it fits | Track |
-|----------|--------------|-------|
-| `feature` | New behavior or a change to existing product behavior | `triage` → `plan` → `impl` → `verify` → `learn` → `ship` |
-| `bugfix` | Broken behavior, crash, regression, or failing test | `reproduce` → `fix` → `verify` → `ship` |
-| `investigation` | Read-only question, spike, audit, or scoping | `research` → `report` (no code changes) |
+| Command | When it fits | Track |
+|---------|--------------|-------|
+| `/orq:feature` | New behavior or a change to existing product behavior | triage → plan → impl → verify → learn → ship |
+| `/orq:bugfix` | Broken behavior, crash, regression, or failing test | reproduce → fix → verify → ship |
+| `/orq:investigate` | Read-only question, spike, audit, or scoping | triage → research → ship |
 
-## Standalone or with `orq` CLI
+`/orq:investigate` writes a report in `docs/research/` and ships it as a PR. It changes
+no code.
 
-`orq-skills` works in two modes:
+## How a command starts
 
-- **Standalone:** run `/orq <prompt>` in any git repo. No `orq-server` or CLI is needed.
-  Playbooks write task files under `.orqestrai/tasks/<slug>/` when needed and use `git`
-  and `gh` directly.
-- **Tracked (`orq` CLI + server):** when `ORQ_TASK` is set or you pass a task id
-  (`/orq T-0001`), the router uses `orq` strictly for mechanics: DB state (`orq show`,
-  `orq set-state`), task file templates (`orq create-artifact`), worktree checks, and
-  GitHub PR linking.
+- With `orq` on PATH: the command runs `orq new` and the task opens in its own session.
+- Without `orq`: the command makes a branch and a worktree and runs here.
+- With a task id: the command resumes from STATE.
+
+STATE is a file in the task folder. It holds the task state. See
+`references/task-files.md`.
 
 ## Install
 
@@ -59,15 +57,9 @@ npx skills add saculo/orq-skills
   plugin.json                  # Claude Code / agy plugin manifest
   marketplace.json             # Marketplace catalog
 skills/
-  orq/                         # Front-door router skill (/orq)
-    SKILL.md                   # Routing table, mode detection, lifecycle
-    playbooks/                 # Prompt-selected playbooks
-      feature.md
-      bugfix.md
-      investigation.md
-    references/                # Loaded on demand
-      orq-mechanics.md         # Thin orq CLI/server, git, and gh mechanics
-      gates-and-messages.md    # Human gate rules and message shape
+  feature/                     # Entry command /orq:feature
+  bugfix/                      # Entry command /orq:bugfix
+  investigate/                 # Entry command /orq:investigate
   triage/                      # Step skills (disable-model-invocation: true)
   plan/
   impl/
@@ -75,14 +67,18 @@ skills/
   learn/
   ship/
   grill/                       # Design-tree grilling
-  git/                         # Branch, staging, commit, rebase, push rules
+  research/                    # Read-only research step
   problem-class/               # Modeling tools (loaded on demand)
   consistency-unit/
   context-distilling/
   principle-*/                 # Engineering principles (adapted from pstack)
-    principle-test-behavior/
-      SKILL.md
-      references/GUIDELINES.md
+references/                    # Shared docs, loaded on demand
+  workspace.md
+  task-files.md                # STATE and task files
+  messages.md
+  git.md                       # All git mechanics
+  github.md                    # All gh mechanics
+  templates/                   # BRIEF, RESEARCH, SPEC, VERIFY, LEARN, PR, REPORT
 agents/
   researcher.md                # Neutral codebase research (read-only)
   implementer.md               # One spec task, test-first, never commits
@@ -90,12 +86,13 @@ agents/
   reviewer.md                  # Hypotheses-first diff review vs spec & standards
   learner.md                   # Extracts at most 5 lasting project updates
 scripts/
-  check-skills.sh              # Validates frontmatter, structure, and links
+  check-skills.sh              # Lints layout, frontmatter, links, and banned calls
+  check-skills.test.sh         # Tests the lint on broken copies of the tree
 ```
 
 ## Credits
 
 Workflows, modeling tools, and agents from [orqestrai](https://github.com/saculo/orqestrai).
-Router, playbook, and principle conventions adapted from
+Skill and principle conventions adapted from
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT © 2026 Lauren Tan)
 and [humanlayer/skills](https://github.com/humanlayer/skills).

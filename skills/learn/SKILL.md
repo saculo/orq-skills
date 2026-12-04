@@ -29,7 +29,7 @@ Diff: <base>..HEAD (workspace <path>)
 
 ## 2. Check its work
 
-A report is a claim. Read `LEARN.md` and `git diff` of the files it changed.
+A report is a claim. Read `LEARN.md` and `git -C <worktree> diff` of the files it changed.
 
 - Drop a proposal that has no evidence in this task, repeats what the project already
   says, or is generic. Revert its change and move it to "Considered, not proposed".
@@ -43,7 +43,7 @@ Set `status: applied` in `LEARN.md`.
 
 ## 3. Commit
 
-Follow `git`. One commit with `LEARN.md` and the changed files:
+Follow `../../references/git.md`. One commit with `LEARN.md` and the changed files:
 `docs(<id-or-scope>): learn`. Name the proposals in the body, one line each.
 
 Continue with the next step of the playbook. Do not ask the user; they see the proposals
