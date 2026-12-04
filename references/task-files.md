@@ -72,7 +72,7 @@ Keys: `project`, `task`, `playbook`, `step`, `status`, `note`, `worktree`, `bran
 
 ### How to edit STATE
 
-Edit the file in place. Change only the `step`, `status` and `note` lines. Keep all other
+Edit the file in place. Change only the `step`, `status` and `note` lines. The one exception is `playbook`: it changes only when the user agrees to switch playbooks (see the entry skill's "Switching playbooks"). Keep all other
 keys, the blank line and the request byte for byte. Do not rewrite the whole file. You can
 edit the lines with your editor tool. No shell is needed.
 
