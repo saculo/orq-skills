@@ -1,0 +1,82 @@
+---
+name: ship
+description: >
+  Ship step. Rebases the task branch onto the base branch, runs the quality gate again,
+  pushes the branch, opens the PR with a body built from the task files, and waits for
+  the user to merge. Loaded by an orq playbook; do not run alone.
+disable-model-invocation: true
+---
+
+# ship
+
+Input: the task files, with `VERIFY.md` `passed` (and `LEARN.md` `applied` when the
+playbook includes `learn`).
+Output: a pull request, with `PR.md` in the task folder holding its body.
+
+Load `git` and `principle-prove-it-works`.
+
+## 1. Rebase
+
+1. `git remote` must name a remote. If none: record `BLOCKED`
+   (`orq/references/orq-mechanics.md`), headline `**No git remote**`, and stop.
+2. `git fetch origin <base>`, then `git rebase origin/<base>`.
+3. On a conflict, follow `git`. If the resolution changes behavior, stop and ask
+   (`orq/references/gates-and-messages.md`): headline `**Rebase conflict in <files>**`,
+   the conflict as the list, and a question with your recommendation.
+
+## 2. Quality gate, again
+
+Run the quality gate (`verify` step 1). The base branch may have changed under the task.
+
+If a component fails: do not open the PR. Ask (`orq/references/gates-and-messages.md`):
+headline `**<command> fails after rebase**`, the last lines of output, and a question
+with one recommended way forward. Stop.
+
+## 3. Write the PR body
+
+Create `PR.md` (`orq create-artifact <id> PR` in tracked mode, or directly in the task
+folder). When `PR.md` already exists (shipping again after changes), update it instead.
+Copy from the task files; do not invent:
+
+- **What and why:** from `BRIEF.md` (or `RESEARCH.md` in `bugfix`).
+- **Acceptance criteria:** each AC from `SPEC.md` (or bug claim in `bugfix`), with the
+  verdict and one line of evidence from the last round of `VERIFY.md`, and the screenshot
+  when it has one:
+  `![V1](https://github.com/<owner>/<repo>/blob/<sha>/<path>?raw=true)`.
+- **For you to check:** each `manual` check from the verification plan, with its steps.
+- **Verify:** number of rounds, last quality gate, what review found and impl fixed.
+- **Open findings:** "For the PR body" in `VERIFY.md`.
+- **Learn:** proposals in `LEARN.md` (if present).
+- **Decisions** and **Risk:** from `SPEC.md`. Only what a reviewer needs.
+
+Keep it short. A reviewer reads it in two minutes. Commit it: `docs(<id-or-scope>): ship`.
+
+## 4. Push and open the PR
+
+1. `git push -u origin HEAD`. If pushed before and rebased, use `--force-with-lease`.
+   Never push to the base branch.
+2. Title: `<type>(<id-or-scope>): <subject>`, following `git`.
+3. `gh pr create --base <base> --title "<title>" --body-file <task-folder>/PR.md`.
+4. Report the open PR (`orq/references/orq-mechanics.md` and `gates-and-messages.md`; no
+   question) and stop:
+
+   ```markdown
+   **PR #<n> ready: review and merge** <url>
+   - ✅ AC1 ✅ AC2 ✅ AC3
+   - Manual checks for you: <…, or none>
+   - Open findings: <n> (<most serious, in a few words>)
+   ```
+
+## After the PR is open
+
+- **Merge** is the user's. Never merge or set `MERGED` yourself.
+- **The user asks for changes** (in this session or as PR comments): treat them like
+  verify findings. Run `impl`, then `verify`. Run `learn` only if the change taught
+  something new. Then ship again: rebase, gate, push, update `PR.md`, and run
+  `gh pr edit <url> --body-file <task-folder>/PR.md`.
+
+## Never
+
+- Merge the PR, approve it, or push to the base branch.
+- Open the PR when the quality gate fails.
+- Put in the PR body a verdict that is not in `VERIFY.md`.
