@@ -34,7 +34,16 @@ git and gh steps are spread over `git`, `ship` and `orq-mechanics.md`.
   `.orqestrai/tasks/<name>/STATE`.
 - No `orq set-state`, `orq show` or `orq create-artifact` anywhere. git and gh mechanics
   live in one place each.
-- The investigation playbook takes the useful parts of orqestrai's research playbook.
+- `/orq:investigate` (playbook name `investigate` in the skill, `--playbook` and STATE)
+  answers a question and never changes product code; a fix is a separate `/orq:feature`
+  or `/orq:bugfix` task. From orqestrai's research playbook it takes: one round of scope
+  questions and a `BRIEF.md` gate; every claim with a proof (docs link, command and
+  output, or `file:line`) or marked "not proven", never the only support of the
+  recommendation; long output in `evidence/`; the report `docs/research/<topic>.md`
+  (question, Answer, Evidence table, Recommendation, next command); shipped as a PR that
+  holds only the report and the task files.
+- A command given a task id whose STATE waits at ship checks the PR with gh and writes
+  `MERGED`, or `DROPPED` when it was closed without a merge.
 
 **Who sees it:** the user, when they start a task (from the home session or any repo) and
 when they come back to one; `orq status`, which reads the STATE the playbooks write.
@@ -43,7 +52,8 @@ when they come back to one; `orq status`, which reads the STATE the playbooks wr
 - The three entry commands; removing the router.
 - Shared references: workspace (start/resume), task files and STATE, git, github.
 - Removing every orq CLI call from skills and agents; templates inside the skills.
-- The investigation playbook, with the parts of the research playbook decided below.
+- The `investigate` playbook (Q3, Q6, Q7), replacing `investigation`.
+- MERGED / DROPPED on return to a task (Q5).
 - `AGENTS.md`, `README.md` and `scripts/check-skills.sh` follow the new layout.
 
 **Out of scope:**
@@ -51,8 +61,7 @@ when they come back to one; `orq status`, which reads the STATE the playbooks wr
 - Changing the steps of the feature and bugfix playbooks, other than their state calls.
 
 **Open decisions:**
-- D2 Name of the investigation playbook (nothing): asked again as Q6.
-- D3 What the investigation playbook delivers (nothing): asked again as Q7.
+none.
 
 **Decisions:**
 - Q1 My reading: yes, feature, not built; do it as scoped.
@@ -60,10 +69,14 @@ when they come back to one; `orq status`, which reads the STATE the playbooks wr
 - Q3 What investigate delivers: "just do investigation; a fix is done via another playbook". Investigate never fixes; (a) or (b) unclear, asked again as Q7.
 - Q4 Plain prompts: yes, the three commands start only when typed (`disable-model-invocation: true`).
 - Q5 MERGED and DROPPED: yes, a command given a task id waiting at ship checks the PR with gh and writes MERGED (merged) or DROPPED (closed without merge); nothing watches in the background.
+- Q6 Investigate flow and name: OK; `/orq:investigate "<q>"` outside a task runs `orq new --playbook investigate`, the new session runs `/orq:investigate T-NNNN`; one name `investigate` everywhere.
+- Q7 What investigate leaves behind: (a) the report in `docs/research/<topic>.md`, committed and opened as a PR holding only the report; proof rules as in the research playbook; ends naming `/orq:feature` or `/orq:bugfix` as the next step.
 
 **Assumptions:**
 - Task files (BRIEF, SPEC, …) stay in the worktree at `.orqestrai/tasks/<id>/` and go in
   the PR. The request lives only in STATE; there is no `REQUEST.md`.
+- Investigate keeps the research playbook's one scope round and `BRIEF.md` gate (from
+  Q3 option (a)); Q7 did not restate it.
 - Triage reads only `.orqestrai/out-of-scope/`; it stops reading orq's archive.
 - orqestrai's own plugin (also named `orq`) is not installed next to this one, or is gone
   after T-0018. Two plugins with one name are not handled.
