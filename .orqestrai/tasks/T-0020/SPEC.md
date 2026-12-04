@@ -1,6 +1,6 @@
 ---
 id: T-0020
-status: draft
+status: approved
 risk: medium
 ---
 
@@ -14,6 +14,7 @@ none.
 - Q9 Acceptance criteria: yes, AC1–AC9 as below.
 - Q10 Seams: yes, `scripts/check-skills.sh` is the one automated seam.
 - Q11 Proving AC2–AC6 and AC8: (b) manual checks at the PR; no `verify-plugin` skill.
+- Q12 Approve SPEC.md: yes.
 
 ## Acceptance criteria
 - **AC1** The plugin has three typed-only commands, `/orq:feature`, `/orq:bugfix`, `/orq:investigate`, each taking a request or a task id. `skills/orq/` (the router) is gone. Every skill sets `disable-model-invocation: true`.
