@@ -29,7 +29,7 @@ Diff: <base>..HEAD (workspace <path>)
 
 ## 2. Check its work
 
-A report is a claim. Read `LEARN.md` and `git diff` of the files it changed.
+A report is a claim. Read `LEARN.md` and `git -C <worktree> diff` of the files it changed.
 
 - Drop a proposal that has no evidence in this task, repeats what the project already
   says, or is generic. Revert its change and move it to "Considered, not proposed".

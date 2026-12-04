@@ -29,11 +29,12 @@ The checks live in `AGENTS.md` files under `## Checks`: the repository's, and on
 service or app that has its own (`recipes/AGENTS.md`). No app runs here: the e2e suite
 belongs to the verifier.
 
-1. Find changed files: `git diff --name-only $(git merge-base <base> HEAD)` and
-   `git ls-files --others --exclude-standard`.
-2. For each file, find its **component**: the nearest folder above it, up to the root,
-   whose `AGENTS.md` has a `## Checks` section. Run each component once.
-3. In each component's folder, run its checks as written, in order.
+1. Find changed files: `git -C <worktree> diff --name-only $(git -C <worktree> merge-base <base> HEAD)`
+   and `git -C <worktree> ls-files --others --exclude-standard`. The worktree path comes
+   from STATE. Paths are relative to the worktree root.
+2. For each file, find its **component**: the nearest folder above it, up to the worktree
+   root, whose `AGENTS.md` has a `## Checks` section. Run each component once.
+3. In the worktree, in each component's folder, run its checks as written, in order.
 
 - Record each component and command: `pass` or `fail`, with the last lines of output.
 - A changed file with **no** `## Checks` above it is `not configured` (its folder). Do not

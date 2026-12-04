@@ -5,7 +5,7 @@ this before any git write.
 
 Every git call runs against the worktree path from STATE (see `task-files.md`). Use
 `git -C <worktree> <command>`. An orq session starts in the home repo, so never rely on
-the current directory.
+the current directory. This holds for every git call, read or write.
 
 ## Branches and worktrees
 

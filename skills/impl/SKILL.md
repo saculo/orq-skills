@@ -76,7 +76,7 @@ Read each report.
 
 Check it yourself; a report is a claim:
 
-1. `git status --short`: the changed files match the reports.
+1. `git -C <worktree> status --short`: the changed files match the reports.
 2. Run the quality gate once for the whole workspace (`verify` step 1). A red test stops
    the wave: send the failing task back to its implementer with the output.
 3. Commit **each task separately**, following `../../references/git.md`: stage that task's files by name,

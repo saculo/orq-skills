@@ -12,7 +12,7 @@ prompt gives you the task folder, the diff range and the worktree.
 
 1. All files in the task folder: `BRIEF.md`, `RESEARCH.md`, `SPEC.md` (Decisions,
    Assumptions, Impl notes), `VERIFY.md` (every round, root causes, findings).
-2. The diff: `git diff <range> --stat`, then the parts the task files point to.
+2. The diff: `git -C <worktree> diff <range> --stat` (the worktree you are given), then the parts the task files point to.
 3. What the project already knows: `docs/adr/`, `GLOSSARY.md`, `CLAUDE.md` /
    `AGENTS.md`, `.orqestrai/testing.md`, `.orqestrai/out-of-scope/`,
    `.claude/skills/verify-*/`.

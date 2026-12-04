@@ -18,9 +18,9 @@ The worktree path comes from STATE. Run git and gh against it.
 
 ## 1. Rebase
 
-1. `git remote` must name a remote. If none: set STATE `BLOCKED`
+1. `git -C <worktree> remote` must name a remote. If none: set STATE `BLOCKED`
    (`../../references/task-files.md`), headline `**No git remote**`, and stop.
-2. `git fetch origin <base>`, then `git rebase origin/<base>`.
+2. `git -C <worktree> fetch origin <base>`, then `git -C <worktree> rebase origin/<base>`.
 3. On a conflict, follow `git.md`. If the resolution changes behavior, stop and ask
    (`../../references/messages.md`): headline `**Rebase conflict in <files>**`,
    the conflict as the list, and a question with your recommendation.
@@ -53,10 +53,10 @@ Keep it short. A reviewer reads it in two minutes. Commit it: `docs(<id-or-scope
 
 ## 4. Push and open the PR
 
-1. `git push -u origin HEAD`. If pushed before and rebased, use `--force-with-lease`.
+1. `git -C <worktree> push -u origin HEAD`. If pushed before and rebased, use `--force-with-lease`.
    Never push to the base branch.
 2. Title: `<type>(<id-or-scope>): <subject>`, following `git.md`.
-3. `gh pr create --base <base> --title "<title>" --body-file <task-folder>/PR.md`.
+3. In the worktree: `gh pr create --base <base> --title "<title>" --body-file <task-folder>/PR.md`.
 4. Report the open PR (`../../references/messages.md`; no question). Set STATE
    `WAITING FOR ME`, note = the report headline. Stop:
 
@@ -86,7 +86,7 @@ The PR holds only the report and the task files.
 - **The user asks for changes** (in this session or as PR comments): treat them like
   verify findings. Run `impl`, then `verify`. Run `learn` only if the change taught
   something new. Then ship again: rebase, gate, push, update `PR.md`, and run
-  `gh pr edit <url> --body-file <task-folder>/PR.md`.
+  In the worktree: `gh pr edit <url> --body-file <task-folder>/PR.md`.
 
 ## Never
 
