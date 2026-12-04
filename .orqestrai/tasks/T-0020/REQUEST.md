@@ -1,0 +1,6 @@
+---
+id: T-0020
+created: 2026-12-04T09:08:22.427Z
+---
+
+One command per playbook, and playbooks that know nothing about orq. (1) Entry: /orq:feature, /orq:bugfix, /orq:investigate, each taking a request ("Add something") or a task id (T-NNNN). Remove the /orq router skill. (2) references/workspace.md: when the session is not in a task and orq is on PATH, run orq new --project <p> --playbook <b> "<request>" (the project inferred from the request or asked), tell the user where the session opened, and stop; when orq is not there, make the branch/worktree and run inline; when given a task id, read its STATE and go on from its step. (3) references/task-files.md: the STATE file contract from orqestrai T-0017 (docs/state.md in orqestrai: key: value lines, then the request; path in ORQ_STATE): the playbook updates step, status and note at each step and gate; without ORQ_STATE it keeps the same fields in .orqestrai/tasks/<name>/STATE. (4) references/github.md and git.md hold all gh and git mechanics. No orq set-state, orq show or orq create-artifact calls anywhere. (5) Port the useful parts of the research playbook from orqestrai PR #41 (T-0016, dropped) into the investigation playbook. Context: decided 2026-12-01 and 2026-12-04 in the home session.
