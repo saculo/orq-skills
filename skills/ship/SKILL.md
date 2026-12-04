@@ -86,7 +86,7 @@ The PR holds only the report and the task files.
 - **The user asks for changes** (in this session or as PR comments): treat them like
   verify findings. Run `impl`, then `verify`. Run `learn` only if the change taught
   something new. Then ship again: rebase, gate, push, update `PR.md`, and run
-  In the worktree: `gh pr edit <url> --body-file <task-folder>/PR.md`.
+  `gh pr edit <url> --body-file <task-folder>/PR.md` in the worktree.
 
 ## Never
 
