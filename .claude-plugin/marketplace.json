@@ -1,6 +1,6 @@
 {
   "name": "orq-skills",
-  "description": "Prompt-driven orchestrator and engineering skills for orqestrai.",
+  "description": "Engineering commands and skills for orqestrai.",
   "owner": {
     "name": "saculo"
   },
@@ -8,7 +8,7 @@
     {
       "name": "orq",
       "source": "./",
-      "description": "Prompt-driven orchestrator (/orq) with playbooks, step skills, modeling tools, engineering principles, and subagents."
+      "description": "Three commands (/orq:feature, /orq:bugfix, /orq:investigate) with step skills, modeling tools, engineering principles, and subagents."
     }
   ]
 }
