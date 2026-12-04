@@ -36,7 +36,7 @@ not the worktree; now `git -C <worktree>` for reads and writes), 2 small ones fi
 `playbook` may change in STATE on a switch; R3: research template paths).
 
 ## Open findings (not blocking)
-- R4: a broken sentence in `skills/ship/SKILL.md:88-89` ("…and run" / "In the worktree: `gh pr edit …`").
+- None. R4 (a broken sentence in `skills/ship/SKILL.md`) was fixed at the PR.
 
 ## Learn
 - **L1** Agent rule: every git call is `git -C <worktree>`, reads too; gh runs in the worktree. `AGENTS.md`
