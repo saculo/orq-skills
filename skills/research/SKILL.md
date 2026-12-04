@@ -20,7 +20,7 @@ product code. Load `../principle-prove-it-works/SKILL.md`.
 
 1. Read the request in STATE. Read `AGENTS.md`, `CLAUDE.md` and `GLOSSARY.md`, if they
    exist. Look at the reports in `docs/research/`, so you do not answer a question twice.
-2. Create `BRIEF.md` from `templates/BRIEF.md` (see `../../references/task-files.md`).
+2. Create `BRIEF.md` from `../../references/templates/BRIEF.md` (see `../../references/task-files.md`).
    Fill the parts that fit an investigation: the **question** (one sentence, in the
    title), the **scope** (what you will look at), what is **out**, and the **decisions**
    (how deep, which sources, what may run on this machine). Remove the parts that do
@@ -53,7 +53,7 @@ settle it.
 
 ## The report
 
-Create `docs/research/<topic>.md` from `templates/REPORT.md` (a short, lowercase name
+Create `docs/research/<topic>.md` from `../../references/templates/REPORT.md` (a short, lowercase name
 for the topic). It has the question as the H1, then **Answer** (first), the **Evidence**
 table (one row per claim), and the **Recommendation**.
 
