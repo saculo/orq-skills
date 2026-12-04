@@ -9,8 +9,7 @@ disable-model-invocation: true
 
 # triage
 
-Input: the request (`.orqestrai/tasks/<id>/REQUEST.md` in tracked mode, or the user's
-prompt in standalone mode).
+Input: the request in STATE (`../../references/task-files.md`).
 Output: `RESEARCH.md` and `BRIEF.md` in the task folder; `GLOSSARY.md` updates; for a
 rejected feature, a file in `.orqestrai/out-of-scope/`.
 
@@ -29,8 +28,7 @@ Two checks:
 - **Already built?** Search for the requested behavior **by domain concept**, not by the
   request's words ("night theme" is the same concept as "dark mode"). Note where you looked.
 - **Rejected before?** Read `.orqestrai/out-of-scope/*.md`. Match by concept, not by
-  keyword. If tracked archives exist, also read `${ORQ_DATA:-~/.orqestrai}/archive/<repo>/*/BRIEF.md`
-  and `.../out-of-scope/*.md`.
+  keyword.
 
 ## 2. Write neutral research questions
 
@@ -51,8 +49,7 @@ in the webhook sender?"
 Start the `researcher` subagent with **only the questions**. Do not pass the request. For
 separate areas, start 2–3 researchers in parallel, each with its own questions.
 
-Create `RESEARCH.md` (via `orq create-artifact <id> RESEARCH` in tracked mode, or directly
-in the task folder) and fill it: each question, the finding as a header that states what is
+Create `RESEARCH.md` (create it from the template, `../../references/task-files.md`) and fill it: each question, the finding as a header that states what is
 true, and the evidence (`path:line`). Check one or two key citations yourself.
 
 ## 4. Check the claim
@@ -87,7 +84,7 @@ Do not grill design (seams, data structures, tasks). That belongs to `plan`.
 ## 6. Finish
 
 **Do it:** fill every section of `BRIEF.md`. Name interfaces, not file paths: paths go
-stale. Ask for approval as a gate (`orq/references/gates-and-messages.md`):
+stale. Ask for approval as a gate (`../../references/messages.md`):
 
 ```markdown
 **BRIEF.md ready: <the change in one line>**
@@ -119,8 +116,8 @@ stale. Ask for approval as a gate (`orq/references/gates-and-messages.md`):
   ```
 
   If the file exists, add the request under **Requests**.
-- Commit the out-of-scope file on the task branch. In tracked mode, run
-  `orq set-state <id> triage DROPPED --note "<reason>"`. Tell the user. The task ends here.
+- Commit the out-of-scope file on the task branch. Set STATE
+  (`../../references/task-files.md`): step `triage`, status `DROPPED`, note = the reason. Tell the user. The task ends here.
 
 When a match in out-of-scope comes up and the user changes their mind, delete or update
 that file and continue the triage.

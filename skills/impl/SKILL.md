@@ -12,7 +12,7 @@ disable-model-invocation: true
 Input: the approved `SPEC.md` (or `RESEARCH.md` in `bugfix`); in round 2+ also `VERIFY.md`.
 Output: code and tests in the workspace, one commit per task.
 
-Load `git`, `principle-smallest-change`, `principle-sequence-verifiable-units`, and
+Follow `../../references/git.md`. Load `principle-smallest-change`, `principle-sequence-verifiable-units`, and
 `principle-fix-root-causes`. In round 2+ also load `principle-attack-the-premise`.
 
 ## 1. Plan the waves
@@ -57,9 +57,9 @@ Read each report.
   - reversible and inside the agreed scope (a name, an internal shape, the order of work):
     decide it, add a line to **Impl notes** at the end of `SPEC.md`
     (`<W1.2>: <decision>, because <reason>`), and start that task again with the answer;
-  - it changes behavior, scope, or a seam: ask the user (`orq/references/gates-and-messages.md`).
+  - it changes behavior, scope, or a seam: ask the user (`../../references/messages.md`).
     Work that does not depend on it continues.
-- **Blocked:** record `BLOCKED` (`orq/references/orq-mechanics.md`) with what blocks, what
+- **Blocked:** set STATE `BLOCKED` (`../../references/task-files.md`) with what blocks, what
   you tried, what is done, and a question for the way forward. Stop:
 
   ```markdown
@@ -79,7 +79,7 @@ Check it yourself; a report is a claim:
 1. `git status --short`: the changed files match the reports.
 2. Run the quality gate once for the whole workspace (`verify` step 1). A red test stops
    the wave: send the failing task back to its implementer with the output.
-3. Commit **each task separately**, following `git`: stage that task's files by name,
+3. Commit **each task separately**, following `../../references/git.md`: stage that task's files by name,
    `feat(<id-or-scope>): <subject>` (or `fix`, `test`, `refactor`), `<W1.2>` in the body.
 
 Then start the next wave.
@@ -103,5 +103,5 @@ that failed, each `NOT VERIFIED` check, each blocking finding.
 
 ## 5. Done
 
-All waves committed and tests green: update state (`orq/references/orq-mechanics.md`) and
+All waves committed and tests green: set STATE (`../../references/task-files.md`) and
 continue with `verify`.

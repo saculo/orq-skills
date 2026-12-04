@@ -27,8 +27,7 @@ Read the inputs. Read more code where the plan needs it. For a large area, use
 
 ## 2. Grill the design
 
-Create `SPEC.md` (`orq create-artifact <id> SPEC` in tracked mode, or directly in the task
-folder). Fill only **Open decisions** and **Decisions** for now. Grill with `grill`. The
+Create `SPEC.md` from the template (`../../references/task-files.md`). Fill only **Open decisions** and **Decisions** for now. Grill with `grill`. The
 decisions to grill, roughly in tree order:
 
 1. **Acceptance criteria.** Turn the brief's desired behavior into observable criteria.
@@ -91,7 +90,7 @@ here. Anything not decided goes under **Assumptions**.
 
 ## 5. Gate
 
-Ask for approval as a gate (`orq/references/gates-and-messages.md`):
+Ask for approval as a gate (`../../references/messages.md`):
 
 ```markdown
 **SPEC.md ready: <n> ACs, <n> waves, risk <low|medium|high>**

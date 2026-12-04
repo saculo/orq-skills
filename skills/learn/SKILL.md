@@ -43,7 +43,7 @@ Set `status: applied` in `LEARN.md`.
 
 ## 3. Commit
 
-Follow `git`. One commit with `LEARN.md` and the changed files:
+Follow `../../references/git.md`. One commit with `LEARN.md` and the changed files:
 `docs(<id-or-scope>): learn`. Name the proposals in the body, one line each.
 
 Continue with the next step of the playbook. Do not ask the user; they see the proposals

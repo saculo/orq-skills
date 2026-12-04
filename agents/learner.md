@@ -45,7 +45,7 @@ screen, tear down. Never put a task's checks into it.
 ## Do
 
 1. Apply each proposal: edit or create the file. Small edits, in the file's own style.
-2. Write `LEARN.md` in the task folder (`orq create-artifact <id> LEARN` in tracked mode, or directly in the task folder): what happened, the proposals table, what you considered and dropped. When
+2. Write `LEARN.md` in the task folder (create it from `${CLAUDE_PLUGIN_ROOT}/references/templates/LEARN.md`): what happened, the proposals table, what you considered and dropped. When
    `LEARN.md` exists (learn runs again after changes at the PR), update it: add the new
    proposals to the table and keep the old ones.
 3. Do not commit. Do not touch code or tests.

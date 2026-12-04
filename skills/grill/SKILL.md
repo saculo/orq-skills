@@ -35,7 +35,7 @@ Round 2 asks the new frontier.
 1. **Find the facts first.** A question about what the code does, what exists, or how
    something works today is a fact, not a decision. Get it yourself. For more than a quick
    look, start `researcher` with neutral questions. Never ask the user a fact.
-2. **Ask the whole frontier** in one message (`orq/references/gates-and-messages.md`):
+2. **Ask the whole frontier** in one message (`../../references/messages.md`):
 
    ```markdown
    **<step> round <r>: <what these questions decide>**
@@ -47,7 +47,7 @@ Round 2 asks the new frontier.
    Number questions across rounds and steps (never restart at Q1). Word each question so
    that "yes" accepts your recommendation. A question whose answer depends on another
    question in the same round waits for the next round.
-3. Wait for the user (`orq/references/orq-mechanics.md`) and end your turn.
+3. Wait for the user (set STATE `WAITING FOR ME`, `../../references/messages.md`) and end your turn.
 4. **When the user answers**, write each answer into the step's file at once, one line:
    `Q<n> <decision>: <answer>`. Then recompute the tree: an answer can settle, add, or
    remove decisions.
