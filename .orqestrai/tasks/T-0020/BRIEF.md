@@ -51,13 +51,15 @@ when they come back to one; `orq status`, which reads the STATE the playbooks wr
 - Changing the steps of the feature and bugfix playbooks, other than their state calls.
 
 **Open decisions:**
-- D2 Name of the investigation playbook (nothing).
-- D3 What the investigation playbook delivers (nothing).
-- D4 Do the commands trigger on a plain prompt (nothing).
-- D5 Who writes `MERGED` / `DROPPED` after the PR closes (nothing).
+- D2 Name of the investigation playbook (nothing): asked again as Q6.
+- D3 What the investigation playbook delivers (nothing): asked again as Q7.
 
 **Decisions:**
-- Q1 My reading: (asked)
+- Q1 My reading: yes, feature, not built; do it as scoped.
+- Q2 Investigation playbook name: the user asked how it works; explained and asked again as Q6.
+- Q3 What investigate delivers: "just do investigation; a fix is done via another playbook". Investigate never fixes; (a) or (b) unclear, asked again as Q7.
+- Q4 Plain prompts: yes, the three commands start only when typed (`disable-model-invocation: true`).
+- Q5 MERGED and DROPPED: yes, a command given a task id waiting at ship checks the PR with gh and writes MERGED (merged) or DROPPED (closed without merge); nothing watches in the background.
 
 **Assumptions:**
 - Task files (BRIEF, SPEC, …) stay in the worktree at `.orqestrai/tasks/<id>/` and go in
