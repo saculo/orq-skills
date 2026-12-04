@@ -1,7 +1,7 @@
 ---
 id: T-0020
-status: failed
-round: 1
+status: passed
+round: 2
 ---
 
 # Verify: one command per playbook, STATE kept by the playbooks
@@ -37,5 +37,32 @@ back to impl: R1. R2 and R3 are small and fixed in the same round, so they do no
 Root causes:
 - review:R1:skills/verify/SKILL.md:32
 
+## Round 2
+
+### Quality gate
+| Command | Result | Evidence |
+|---------|--------|----------|
+| `./scripts/check-skills.sh` | pass | `OK: 23 skills, 3 entry commands, 12 references, 5 agents validated.` |
+| `./scripts/check-skills.test.sh` | pass | B1–B5: PASS |
+
+### Checks (verifier)
+None automated; V1–V6 manual at the PR (Q11).
+
+### Review (reviewer)
+**Hypotheses:** (1) bare git/gh reads remain outside the named lines; (2) the `playbook`
+exception contradicts the STATE rule; (3) template paths still do not resolve; (4) the
+fixes broke the lint. None confirmed.
+
+**Prior findings:** R1 fixed (verify, impl, ship, learn and three agents use
+`git -C <worktree>`; gh runs in the worktree; git.md covers reads and writes). R2 fixed
+(`task-files.md` names the `playbook` exception). R3 fixed (`../../references/templates/…`).
+
+| # | Axis | Finding | Confidence | Blocking | Where |
+|---|------|---------|------------|----------|-------|
+| R4 | Standards | A broken sentence after the R1 fix: "…and run" / "In the worktree: `gh pr edit …`". | 80 | no | skills/ship/SKILL.md:88-89 |
+
+### Outcome
+passed
+
 ## For the PR body
-- none yet
+- R4: a broken sentence in `skills/ship/SKILL.md:88-89` ("…and run" / "In the worktree: `gh pr edit`").
