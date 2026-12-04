@@ -1,6 +1,6 @@
 ---
 id: T-0020
-status: draft
+status: approved
 ---
 
 # One command per playbook, and playbooks that keep their own state in STATE, with no orq calls
@@ -71,6 +71,7 @@ none.
 - Q5 MERGED and DROPPED: yes, a command given a task id waiting at ship checks the PR with gh and writes MERGED (merged) or DROPPED (closed without merge); nothing watches in the background.
 - Q6 Investigate flow and name: OK; `/orq:investigate "<q>"` outside a task runs `orq new --playbook investigate`, the new session runs `/orq:investigate T-NNNN`; one name `investigate` everywhere.
 - Q7 What investigate leaves behind: (a) the report in `docs/research/<topic>.md`, committed and opened as a PR holding only the report; proof rules as in the research playbook; ends naming `/orq:feature` or `/orq:bugfix` as the next step.
+- Q8 Approve BRIEF.md: yes.
 
 **Assumptions:**
 - Task files (BRIEF, SPEC, …) stay in the worktree at `.orqestrai/tasks/<id>/` and go in
