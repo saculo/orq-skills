@@ -7,6 +7,5 @@
   },
   "repository": "https://github.com/saculo/orq-skills",
   "license": "MIT",
-  "skills": ["./skills/"],
-  "agents": "./agents/"
+  "skills": ["./skills/"]
 }
